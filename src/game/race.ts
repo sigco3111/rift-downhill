@@ -3,7 +3,7 @@ import { clamp, lerp, sat, rng, wrapPi } from '../core/math.ts'; import type { W
 /** Character of a rival: pace 0..1, how readily they strike, how readily they leave the trail for a short cut, how much they show off, how clean they ride. */
 export interface Mind { pace: number; mean: number; nerve: number; show: number; clean: number }
 export const MINDS: Mind[] = [{ pace: .5, mean: .3, nerve: .5, show: .5, clean: .8 }, { pace: .92, mean: .25, nerve: .7, show: .5, clean: .95 }, { pace: .72, mean: .95, nerve: .4, show: .2, clean: .6 }, { pace: .97, mean: .15, nerve: .5, show: .9, clean: .85 }, { pace: .84, mean: .85, nerve: .6, show: .3, clean: .8 }, { pace: .80, mean: .45, nerve: .95, show: .6, clean: .7 }, { pace: .88, mean: .35, nerve: .3, show: .7, clean: .97 }, { pace: .66, mean: .65, nerve: .9, show: 1, clean: .4 }];
-export const LEVELS = [{ name: 'AMATEUR', v: .93, bend: .85, hits: .55, band: .085, slip: .20 }, { name: 'PRO', v: 1.03, bend: .94, hits: 1, band: .065, slip: .13 }, { name: 'LEGEND', v: 1.12, bend: 1.02, hits: 1.5, band: .04, slip: .07 }];
+export const LEVELS = [{ name: '아마추어', v: .93, bend: .85, hits: .55, band: .085, slip: .20 }, { name: '프로', v: 1.03, bend: .94, hits: 1, band: .065, slip: .13 }, { name: '레전드', v: 1.12, bend: 1.02, hits: 1.5, band: .04, slip: .07 }];
 /** The quick way down: metres from the middle, and how fast each metre may be taken. */
 export class Line {
   o: Float32Array; k: Float32Array; v: Float32Array; x: Float32Array; y: Float32Array;
@@ -75,7 +75,7 @@ export class Race {
   }
   /** A rider has knocked another one down. */
   private credit(a: Bike, b: Bike) { if (this.net && !this.net.own(a.id)) return; a.kos++; a.energy = Math.min(100, a.energy + 28); a.score += 400; this.events.push({ k: 'ko', who: a, other: b, pts: 400 }); }
-  private passed(b: Bike, g: number, at: number, gap: number) { const pts = at < 4 ? 400 - at * 100 : 50; if (!b.puppet) { b.energy = Math.min(100, b.energy + (at === 1 ? 20 : at < 4 ? 14 : 7)); b.score += pts; } this.events.push({ k: 'gate', who: b, v: at, pts, t: g + 1 + '/' + this.gates.length + (at > 1 ? `, ${gap.toFixed(1)} s behind the leader` : '') }); }
+  private passed(b: Bike, g: number, at: number, gap: number) { const pts = at < 4 ? 400 - at * 100 : 50; if (!b.puppet) { b.energy = Math.min(100, b.energy + (at === 1 ? 20 : at < 4 ? 14 : 7)); b.score += pts; } this.events.push({ k: 'gate', who: b, v: at, pts, t: g + 1 + '/' + this.gates.length + (at > 1 ? `, 선두보다 ${gap.toFixed(1)}초 뒤` : '') }); }
   /** Share of a step that is still to come. */
   tick(dt: number) {
     const B = this.bikes; if (this.phase === 'grid') { this.count += dt; const me = this.me; if (me.o.pedal && !this.launch && this.count > 1) this.launch = this.count; if (!me.o.pedal) this.launch = 0; for (const b of B) { b.vx = b.vy = 0; b.fork = damp1(b.fork, me === b && me.o.pedal ? .09 : .05, dt); } if (this.count >= 3.6) { this.phase = 'go'; const wait = this.count - this.launch; if (this.launch && wait < .42 && !me.puppet) { me.vx = Math.cos(me.yaw) * 5; me.vy = Math.sin(me.yaw) * 5; me.energy = Math.min(100, me.energy + 15); this.events.push({ k: 'perfect', who: me, t: 'start', v: 0 }); } for (let i = 0; i < B.length; i++) { if (this.net ? B[i].puppet || B[i].ease : !i) continue; const v = 1 + this.r() * 2.6 * MINDS[i].pace; B[i].vx = Math.cos(B[i].yaw) * v; B[i].vy = Math.sin(B[i].yaw) * v; } } return; }

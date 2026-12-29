@@ -9,7 +9,7 @@ export const orders = (): Orders => ({ steer: 0, pedal: 0, brake: 0, turbo: fals
 /** What the parts are worth: 1 = as delivered. */
 export interface Setup { legs: number; grip: number; travel: number; force: number; tough: number }
 export const stock = (): Setup => ({ legs: 1, grip: 1, travel: 1, force: 1, tough: 1 });
-export const TRICKS: Record<Exclude<Trick, ''> | 'flip' | 'spin', { name: string; pts: number }> = { superman: { name: 'SUPERMAN', pts: 300 }, hands: { name: 'NO HANDER', pts: 180 }, cancan: { name: 'CAN-CAN', pts: 220 }, whip: { name: 'TAILWHIP', pts: 420 }, bare: { name: 'NOTHING', pts: 380 }, flip: { name: 'BACKFLIP', pts: 520 }, spin: { name: '360 SPIN', pts: 480 } };
+export const TRICKS: Record<Exclude<Trick, ''> | 'flip' | 'spin', { name: string; pts: number }> = { superman: { name: '슈퍼맨', pts: 300 }, hands: { name: '노 핸더', pts: 180 }, cancan: { name: '캔캔', pts: 220 }, whip: { name: '테일윕', pts: 420 }, bare: { name: '노씽', pts: 380 }, flip: { name: '백플립', pts: 520 }, spin: { name: '360 스핀', pts: 480 } };
 export type Event = { k: 'jump' | 'land' | 'crash' | 'up' | 'trick' | 'perfect' | 'swing' | 'hit' | 'ko' | 'bump' | 'cut' | 'scrape' | 'finish' | 'slip' | 'pick' | 'drift' | 'stray' | 'cheat' | 'gate' | 'roll'; who: Bike; other?: Bike; v?: number; t?: string; pts?: number };
 export class Bike {
   x = 0; y = 0; z = 0; vx = 0; vy = 0; vz = 0; /** Heading: 0 east, against the clock. */ yaw = 0; /** Nose up. */ pitch = 0; /** To the right. */ lean = 0; air = 0; ground = true; o = orders(); set: Setup; n = [0, 0, 1];

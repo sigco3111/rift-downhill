@@ -1,7 +1,7 @@
 /** The line to a room: opens it, keeps it open, knows the clock of the room, and sends what this computer rides. Works without a page too. */
 import type { Race, Wire } from '../game/race.ts'; import type { Card, FromLobby, Play, Result, RoomState, ToPlayer, ToRoom } from './words.ts';
 export type Load = Extract<ToPlayer, { k: 'load' }>;
-export const WHY: Record<string, string> = { none: 'There is no room with this code.', full: 'This room is full.', started: 'This race has already started. Try again when it is over.', twice: 'You joined this room from another window.', busy: 'Too many rooms are open right now. Try again in a moment.', lost: 'The connection to the room was lost.' };
+export const WHY: Record<string, string> = { none: '이 코드의 방이 없습니다.', full: '방이 가득 찼습니다.', started: '이미 레이스가 시작되었습니다. 끝난 뒤에 다시 시도하세요.', twice: '다른 창에서 이 방에 참가했습니다.', busy: '지금 열린 방이 너무 많습니다. 잠시 뒤 다시 시도하세요.', lost: '방과의 연결이 끊겼습니다.' };
 const EVERY = 50;
 export class Room {
   state?: RoomState; load?: Load; /** Moment of the start by the clock of the room (ms). */ go = 0; race?: Race; closed = false; /** Milliseconds there and back. */ ping = 0;

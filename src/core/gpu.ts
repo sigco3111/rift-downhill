@@ -7,8 +7,8 @@ export const VTX = 32 | 8, IDX = 16 | 8, UNI = 64 | 8, STO = 128 | 8;   // GPUBu
 export let errors: string[] = [];
 
 export async function initGpu(lost: (why: string) => void): Promise<Gpu> {
-  if (!navigator.gpu) throw new Unsupported('This browser does not support WebGPU. Use Chrome or Edge 113+, or Safari 26+.');
-  const ad = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!ad) throw new Unsupported('No graphics card with WebGPU support was found.');
+  if (!navigator.gpu) throw new Unsupported('이 브라우저는 WebGPU를 지원하지 않습니다. Chrome·Edge 113 이상 또는 Safari 26 이상을 사용하세요.');
+  const ad = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }); if (!ad) throw new Unsupported('WebGPU를 지원하는 그래픽 카드를 찾지 못했습니다.');
   const l = ad.limits, want = ['shader-f16', 'timestamp-query', 'rg11b10ufloat-renderable', 'float32-filterable'] as GPUFeatureName[];
   const device = await ad.requestDevice({ requiredFeatures: want.filter(f => ad.features.has(f)), requiredLimits: { maxBufferSize: l.maxBufferSize, maxStorageBufferBindingSize: l.maxStorageBufferBindingSize, maxSampledTexturesPerShaderStage: Math.min(l.maxSampledTexturesPerShaderStage, 32), maxTextureDimension2D: Math.min(l.maxTextureDimension2D, 8192), maxStorageBuffersPerShaderStage: Math.min(l.maxStorageBuffersPerShaderStage, 10), maxInterStageShaderVariables: Math.min(l.maxInterStageShaderVariables, 28) } });
   device.lost.then(i => { if (i.reason !== 'destroyed') lost(i.message); });
